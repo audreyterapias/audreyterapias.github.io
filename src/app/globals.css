@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf7f0;
+  --foreground: #3a382f;
+
+  /* Audrey palette — olive green / sage / beige,
+     sampled from the Descompressão Tecidual Global artwork.
+     Token names are kept in Portuguese so they read naturally in markup. */
+  --verde-principal: #6f7a53; /* olive */
+  --verde-escuro: #4c5640; /* deep olive */
+  --verde-claro: #97a67e; /* sage */
+  --verde-suave: #c3ccae; /* light sage / details */
+  --bege: #f4efe4; /* warm background */
+  --bege-escuro: #e7dfce; /* cards / borders */
+  --off-white: #faf7f0;
+  --marrom: #6b6350; /* secondary text */
+  --dourado: #b08d57; /* accent touch */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-verde-principal: var(--verde-principal);
+  --color-verde-escuro: var(--verde-escuro);
+  --color-verde-claro: var(--verde-claro);
+  --color-verde-suave: var(--verde-suave);
+  --color-bege: var(--bege);
+  --color-bege-escuro: var(--bege-escuro);
+  --color-off-white: var(--off-white);
+  --color-marrom: var(--marrom);
+  --color-dourado: var(--dourado);
+  --font-titulos: var(--font-titulos);
+  --font-corpo: var(--font-corpo);
+  --font-destaques: var(--font-destaques);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-corpo), system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+/* Smooth scrolling for anchor navigation */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset for the fixed header when scrolling to an anchor */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+/* Entrance animation utility (paired with IntersectionObserver) */
+.animate-in {
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hide the scrollbar on horizontal carousels on mobile */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
